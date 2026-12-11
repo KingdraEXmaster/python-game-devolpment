@@ -12,10 +12,6 @@ shooting=False
 basketball=Actor("basketball")
 hoop=Actor("hoop")
 def reset():
-    time.sleep(1)
-    print("Satisfying Slowdown!")
-    for i in range(300):
-        basketball.y=basketball.y-2
     global shooting
     global velocityx
     global velocityy
@@ -37,13 +33,13 @@ def draw():
     screen.draw.text("Your current score is: "+str(score),(20,100),fontsize=0,color="White")
 
 def on_mouse_down(pos):
-    global melyyocssage
-    global veityx
-    global velocit
+    global message
+    global velocityx
+    global velocityy
     global shooting
     if not shooting:
         velocityy=random.randint(-100,-10)
-        velocityx=random.randint(10,200)
+        velocityx=random.randint(10,100)
         shooting=True
         message="Shooting..."
 '''    movementy=basketball.y+random.randint(1,200)
@@ -71,6 +67,7 @@ def update():
     basketball.x=basketball.x+velocityx
     basketball.y=basketball.y+velocityy
     if hoop.collidepoint((basketball.x,basketball.y)):
+        time.sleep(2)
         message="Good Shot"
         score=score+1
         reset()
